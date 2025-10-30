@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Atencione>
+@{
+    ViewData["Title"] = "Atenciones";
+}
+<h1 class="mb-3">Atenciones</h1>
+<p><a asp-action="Create" class="btn btn-primary">+ Nueva Atención</a></p>
+
+<div class="card">
+    <div class="card-header">Listado</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Mascota</th>
+                        <th>Dueño</th>
+                        <th>Motivo</th>
+                        <th>Costo</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>@a.FechaHora</td>
+                            <td>@a.Mascota?.Nombre</td>
+                            <td>@(a.Mascota?.Dueno != null ? a.Mascota.Dueno.Nombres + " " + a.Mascota.Dueno.Apellidos : "")</td>
+                            <td>@a.Motivo</td>
+                            <td>@a.Costo</td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-secondary">Ver</a>
+                                <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-warning">Editar</a>
+                                <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
